@@ -1,7 +1,7 @@
 # NyxC2
 C2 project with C & Python 
 
-# 🛠️ Simple Asynchronous C2 Framework
+# Simple Asynchronous C2 Framework
 
 A lightweight Command & Control (C2) proof-of-concept featuring an asynchronous Python server and a Win32-based C implant. This project demonstrates low-level network programming, process redirection, I/O multiplexing, and basic AV evasion techniques.
 
@@ -10,7 +10,7 @@ A lightweight Command & Control (C2) proof-of-concept featuring an asynchronous 
 
 ---
 
-## 🚀 Features
+## Features
 
 * **Asynchronous Server:** Handles multiple concurrent connections using the `select` module without blocking (V1).
 * **Interactive Operator Shell:** Custom `NyxC2 >` prompt featuring real-time data parsing to filter Windows command echoes, handle TCP fragmentation, and provide a clean Red Team operator experience.
@@ -21,11 +21,11 @@ A lightweight Command & Control (C2) proof-of-concept featuring an asynchronous 
 * **AES encoding** encode with AES GCM to keep instruction secret (V2).
 * **Protocol of communication** add a header to give the lenght of instructions to implant [5 bytes header][1 byte of type][encoded instruction].
 
-## 📸 Screenshot
+## Screenshot
 
 https://github.com/user-attachments/assets/3ac12574-9533-48ed-930c-400e308809d0
 
-## 🧠 What did the project teach me?
+## What did the project teach me?
 
 * **Red Teaming & Defensive Evasion**
     * **Payload Obfuscation:** Implementing bitwise XOR decryption routines in C to hide malicious strings (`cmd.exe`) in memory, bypassing static analysis and YARA rules.
@@ -47,7 +47,7 @@ https://github.com/user-attachments/assets/3ac12574-9533-48ed-930c-400e308809d0
 
 ---
 
-## 🛠️ Usage (Lab Environment)
+## Usage (Lab Environment)
 
 ### Server Side (Kali Linux)
 Start the asynchronous listener and use the interactive prompt:
@@ -73,13 +73,13 @@ x86_64-w64-mingw32-gcc implant.c -o implant.exe -lws2_32 -mwindows -s
 
 ---
 
-## ⚠️ Troubleshooting
+## Troubleshooting
 
 * **Implant connects then dies instantly?** Ensure your XOR key and decryption loop size perfectly match your payload size (avoiding Null Byte XOR issues). 
 * **Target disappears from `mc list`?** The server automatically cleans up dead sockets. Ensure the Windows target hasn't lost network connectivity or been killed by an EDR.
 * **No output in the console?** Compile *without* the `-mwindows` and `-s` flags to debug and see standard `printf` outputs locally.
 
-## 🗺️ Roadmap (Future Improvements)
+## Roadmap (Future Improvements)
 
 * [x] **Custom Interactive Shell:** Create a prompt (`NyxC2 >`) on the server side with data sanitization.
 * [x] **Payload Obfuscation:** XOR string encryption and IAT Unhooking.
